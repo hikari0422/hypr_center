@@ -1,0 +1,44 @@
+import { SideBar } from "sidebar.slint";
+import { MainContent } from "main-content.slint";
+
+export component AppWindow inherits Window {
+    title: "HyprCenter - 系統設定";
+    min-width: 630px;
+    min-height: 480px;
+    preferred-width: 800px;
+    preferred-height: 520px;
+    background: #17131e;
+
+    HorizontalLayout {
+        width: 100%;
+        height: 100%;
+    
+        sidebar := SideBar {
+            sidebar-width: 180px;
+            horizontal-stretch: 0;
+        }
+
+        Rectangle {
+            width: 5px;
+            background: splitter-touch.has-hover || splitter-touch.pressed ? #3b82f6 : #e0e0e0;
+
+            splitter-touch := TouchArea {
+                mouse-cursor: ew-resize;
+
+                moved => {
+                    if (self.pressed) {
+                        sidebar.sidebar-width = clamp(
+                            sidebar.sidebar-width + (self.mouse-x - self.pressed-x),
+                            130px,
+                            360px
+                        );
+                    }
+                }
+            }
+        }
+
+        MainContent {
+            horizontal-stretch: 1;
+        }
+    }
+}

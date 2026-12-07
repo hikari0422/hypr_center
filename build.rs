@@ -10,5 +10,5 @@
 // }
 
 fn main() {
-    slint_build::compile("ui/app-window.slint").unwrap();
+    slint_build::compile("ui/mainApp/app-window.slint").unwrap();
 }

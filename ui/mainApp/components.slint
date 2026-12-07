@@ -1,0 +1,39 @@
+export component Title {
+    in property <string> title;
+
+    Text {
+        text: root.title;
+        font-family: "Noto Sans CJK TC, Noto Sans, sans-serif";
+        font-weight: FontWeight.bold;
+        font-size: 50px;
+    }
+}
+
+export component AppButton inherits Rectangle {
+    in property <length> btn-height: 36px;
+    in property <length> btn-width: 100px;
+    in property <color> bg-color: #3b82f6;
+    in property <color> text-color: white;
+    in property <string> text: "Button";
+
+    callback clicked();
+
+    min-height: root.btn-height;
+    preferred-height: root.btn-height;
+    preferred-width: root.btn-width;
+    border-radius: 6px;
+    background: touch.pressed ? root.bg-color.darker(20%) :
+                touch.has-hover ? root.bg-color.brighter(10%) :
+                root.bg-color;
+
+    touch := TouchArea {
+        clicked => { root.clicked(); }
+    }
+
+    Text {
+        text: root.text;
+        color: root.text-color;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+}

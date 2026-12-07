@@ -1,0 +1,79 @@
+import { AppButton } from "components.slint";
+import { LineEdit, ScrollView } from "std-widgets.slint";
+
+export component SideBar inherits Rectangle {
+    in-out property <length> sidebar-width: 180px;
+    width: root.sidebar-width;
+    background: white;
+
+    VerticalLayout {
+        padding: 10px;
+        spacing: 8px;
+
+        // 搜尋
+        Rectangle {
+            height: 36px;
+            background: blue;
+            border-radius: 4px;
+        
+            LineEdit {
+                width: 100%;
+                height: 100%;
+                placeholder-text: "搜尋";
+            }
+        }
+        
+        ScrollView {
+            vertical-stretch: 1;
+            content-height: content-layout.min-height;
+
+            content-layout := VerticalLayout {
+                width: parent.width;
+                spacing: 8px;
+                alignment: start;
+        
+                // Hyprland 設定
+                Text {
+                    text: "Hyprland";
+                    color: #666666;
+                    font-size: 12px;
+                    font-weight: 700;
+                }
+        
+                AppButton { text: "顯示器"; }
+                AppButton { text: "輸入與手勢"; }
+                AppButton { text: "外觀與特效"; }
+                AppButton { text: "動畫"; }
+                AppButton { text: "視窗配置與工作區"; }
+                AppButton { text: "快捷鍵"; }
+                AppButton { text: "視窗與圖層規則"; }
+                AppButton { text: "環境變數與自啟"; }
+        
+                Rectangle {
+                    height: 1px;
+                    background: #e0e0e0;
+                }
+        
+                // Linux 設定
+                Text {
+                    text: "Linux 系統";
+                    color: #666666;
+                    font-size: 12px;
+                    font-weight: 700;
+                }
+        
+                AppButton { text: "網路"; }
+                AppButton { text: "藍牙"; }
+                AppButton { text: "音訊"; }
+                AppButton { text: "電源管理"; }
+                AppButton { text: "預設程式與關聯"; }
+                AppButton { text: "輸入法"; }
+                AppButton { text: "字體"; }
+                AppButton { text: "使用者與地區"; }
+                AppButton { text: "印表機與周邊"; }
+                AppButton { text: "系統服務與自啟"; }
+                AppButton { text: "系統資訊"; }
+            }
+        }
+    }
+}
