@@ -1,5 +1,6 @@
 import { Title } from "../components.slint";
 import { FilledButton, OutlineButton } from "@material";
+import { PluginSelect } from "plugin-select.slint";
 
 export component Wizard inherits Window {
     min_width: 630px;
@@ -43,6 +44,10 @@ export component Wizard inherits Window {
                 text: "下一步";
                 height: 40px;
             }
+        }
+
+        PluginSelect {
+            PluginName: "AAA";
         }
     }
 }

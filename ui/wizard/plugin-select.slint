@@ -1,0 +1,316 @@
+import { CheckBox, ScrollView } from "std-widgets.slint";
+
+export struct PluginItem {
+    id: string,
+    name: string,
+    description: string,
+    tag: string,
+    checked: bool,
+    installed: bool,
+}
+
+export component PluginSelectItem {
+    in property <string> plugin_id: "";
+    in property <string> name: "";
+    in property <string> description: "";
+    in property <string> tag: "";
+    in property <bool> installed: false;
+    in-out property <bool> checked: false;
+
+    callback toggled(bool);
+
+    min_height: 58px;
+
+    card := Rectangle {
+        background: root.checked ? (touch.has_hover ? #291f38 : #231a31) : (touch.has_hover ? #221b2c : #1c1624);
+        border_radius: 8px;
+        border_width: 1px;
+        border_color: root.checked ? (touch.has_hover ? #a78bfa : #8b5cf6) : (touch.has_hover ? #4c3d63 : #362b47);
+
+        animate background, border_color {
+            duration: 150ms;
+            easing: ease-in-out;
+        }
+
+        touch := TouchArea {
+            mouse_cursor: pointer;
+            clicked => {
+                root.checked = !root.checked;
+                root.toggled(root.checked);
+            }
+        }
+
+        HorizontalLayout {
+            padding_left: 14px;
+            padding_right: 14px;
+            padding_top: 10px;
+            padding_bottom: 10px;
+            spacing: 12px;
+            alignment: center;
+
+            check_box := CheckBox {
+                checked <=> root.checked;
+                toggled => {
+                    root.toggled(self.checked);
+                }
+            }
+
+            VerticalLayout {
+                spacing: 4px;
+                horizontal_stretch: 1;
+
+                HorizontalLayout {
+                    spacing: 8px;
+                    alignment: start;
+
+                    Text {
+                        text: root.name;
+                        font_size: 14px;
+                        font_weight: 700;
+                        color: #f5f3f7;
+                    }
+
+                    if root.tag != "" : Rectangle {
+                        background: #3b2d54;
+                        border_radius: 4px;
+                        border_width: 1px;
+                        border_color: #5b4582;
+                        padding_left: 6px;
+                        padding_right: 6px;
+                        padding_top: 2px;
+                        padding_bottom: 2px;
+
+                        Text {
+                            text: root.tag;
+                            font_size: 11px;
+                            color: #ddd6fe;
+                            font_weight: 500;
+                        }
+                    }
+
+                    if root.installed : Rectangle {
+                        background: #19382b;
+                        border_radius: 4px;
+                        border_width: 1px;
+                        border_color: #276249;
+                        padding_left: 6px;
+                        padding_right: 6px;
+                        padding_top: 2px;
+                        padding_bottom: 2px;
+
+                        Text {
+                            text: "已安裝";
+                            font_size: 11px;
+                            color: #6ee7b7;
+                            font_weight: 500;
+                        }
+                    }
+                }
+
+                if root.description != "" : Text {
+                    text: root.description;
+                    font_size: 12px;
+                    color: #a8a2b5;
+                    wrap: word_wrap;
+                }
+            }
+        }
+    }
+}
+
+export component PluginSelect {
+    in property <string> PluginName: "";
+    in property <string> title: "選擇推薦插件";
+    in property <string> subtitle: "挑選您想要在 Hyprland 桌面啟用的功能插件，勾選後將在安裝流程中自動設定。";
+
+    in-out property <[PluginItem]> plugins: [
+        {
+            id: "hyprbars",
+            name: "hyprbars",
+            description: "為視窗添加自訂標題列、視窗按鈕（關閉、最大化、最小化）與圖示",
+            tag: "推薦",
+            checked: true,
+            installed: false,
+        },
+        {
+            id: "hyprexpo",
+            name: "hyprexpo",
+            description: "類似 macOS Mission Control 的多工作區鳥瞰概覽與互動式手勢切換",
+            tag: "推薦",
+            checked: true,
+            installed: false,
+        },
+        {
+            id: "hyprfocus",
+            name: "hyprfocus",
+            description: "切換視窗焦點時呈現呼吸動態閃爍提示，快速識別當前活躍視窗",
+            tag: "實用",
+            checked: true,
+            installed: false,
+        },
+        {
+            id: "hyprtrails",
+            name: "hyprtrails",
+            description: "視窗平移拖曳時繪製平滑流暢的幾何漸層軌跡動畫效果",
+            tag: "特效",
+            checked: false,
+            installed: false,
+        },
+        {
+            id: "hyprsplit",
+            name: "hyprsplit",
+            description: "提供獨立的多螢幕工作區分割機制，各顯示器工作區互不干擾",
+            tag: "進階",
+            checked: false,
+            installed: false,
+        },
+        {
+            id: "hyprwinwrap",
+            name: "hyprwinwrap",
+            description: "將任何應用程式視窗（如動態背景程式、時鐘）嵌入為桌面桌布",
+            tag: "進階",
+            checked: false,
+            installed: false,
+        },
+    ];
+
+    callback plugin_toggled(int, string, bool);
+    callback select_all();
+    callback deselect_all();
+
+    VerticalLayout {
+        spacing: 12px;
+        vertical_stretch: 1;
+
+        // Header Section
+        VerticalLayout {
+            spacing: 4px;
+
+            Text {
+                text: root.title;
+                font_size: 18px;
+                font_weight: 700;
+                color: #ffffff;
+            }
+
+            Text {
+                text: root.subtitle;
+                font_size: 13px;
+                color: #b4b0bc;
+            }
+        }
+
+        // Toolbar / Action Row
+        HorizontalLayout {
+            Text {
+                text: "可用插件清單";
+                font_size: 13px;
+                font_weight: 600;
+                color: #9d96a8;
+                vertical_alignment: center;
+            }
+
+            Rectangle {}
+
+            HorizontalLayout {
+                spacing: 12px;
+
+                Rectangle {
+                    border_radius: 4px;
+                    background: select_all_touch.has_hover ? #2e2440 : transparent;
+                    padding_left: 8px;
+                    padding_right: 8px;
+                    padding_top: 4px;
+                    padding_bottom: 4px;
+
+                    select_all_touch := TouchArea {
+                        mouse_cursor: pointer;
+                        clicked => {
+                            root.select_all();
+                        }
+                    }
+
+                    Text {
+                        text: "全選";
+                        font_size: 12px;
+                        color: #c4b5fd;
+                    }
+                }
+
+                Rectangle {
+                    border_radius: 4px;
+                    background: deselect_all_touch.has_hover ? #2e2440 : transparent;
+                    padding_left: 8px;
+                    padding_right: 8px;
+                    padding_top: 4px;
+                    padding_bottom: 4px;
+
+                    deselect_all_touch := TouchArea {
+                        mouse_cursor: pointer;
+                        clicked => {
+                            root.deselect_all();
+                        }
+                    }
+
+                    Text {
+                        text: "取消全選";
+                        font_size: 12px;
+                        color: #a7a1b3;
+                    }
+                }
+            }
+        }
+
+        // Scrollable Plugin List
+        ScrollView {
+            vertical_stretch: 1;
+
+            VerticalLayout {
+                spacing: 8px;
+                padding_right: 6px;
+
+                for plugin[index] in root.plugins : PluginSelectItem {
+                    plugin_id: plugin.id;
+                    name: plugin.name;
+                    description: plugin.description;
+                    tag: plugin.tag;
+                    installed: plugin.installed;
+                    checked: plugin.checked;
+                    toggled(is_checked) => {
+                        root.plugin_toggled(index, plugin.id, is_checked);
+                    }
+                }
+            }
+        }
+
+        // Bottom hint banner
+        Rectangle {
+            background: #1e1927;
+            border_radius: 6px;
+            border_width: 1px;
+            border_color: #352b45;
+            padding_left: 12px;
+            padding_right: 12px;
+            padding_top: 8px;
+            padding_bottom: 8px;
+
+            HorizontalLayout {
+                spacing: 8px;
+                alignment: start;
+
+                Text {
+                    text: "💡";
+                    font_size: 13px;
+                }
+
+                Text {
+                    text: "提示：勾選的插件將在安裝程序中自動完成下載與編譯，隨後可於 HyprCenter 隨時啟用或停用。";
+                    font_size: 12px;
+                    color: #9d96a8;
+                    wrap: word_wrap;
+                    horizontal_stretch: 1;
+                }
+            }
+        }
+    }
+}
