@@ -56,7 +56,7 @@ export component SideBar inherits Rectangle {
         
                 // Linux 設定
                 Text {
-                    text: "Linux 系統";
+                    text: "系統";
                     color: #666666;
                     font-size: 12px;
                     font-weight: 700;
@@ -72,7 +72,23 @@ export component SideBar inherits Rectangle {
                 AppButton { text: "使用者與地區"; }
                 AppButton { text: "印表機與周邊"; }
                 AppButton { text: "系統服務與自啟"; }
+                AppButton { text: "掛載裝置"; }
                 AppButton { text: "系統資訊"; }
+            }
+        }
+
+        Rectangle {
+            height: 36px;
+            background: blue;
+            border-radius: 4px;
+            
+            HorizontalLayout {
+                alignment: center;
+                Image {
+                    source: @image-url("../assets/setting.svg");
+                    width: parent.height;
+                    height: parent.height;
+                }
             }
         }
     }
