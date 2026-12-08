@@ -1,8 +1,46 @@
 import { AppButton } from "components.slint";
 import { LineEdit, ScrollView } from "std-widgets.slint";
 
+export struct Item {
+    id: string,
+    label: string,
+}
+
 export component SideBar inherits Rectangle {
+    in-out property <string> current-page: "monitor";
     in-out property <length> sidebar-width: 180px;
+
+    callback page-selected(string);
+
+    in-out property <[Item]> hyprlandItem: [
+        {id: "monitor", label: "顯示器"},
+        {id: "appearance", label: "外觀與特效"},
+        {id: "animation", label: "動畫"},
+        {id: "workspace", label: "工作區"},
+        {id: "bind", label: "快捷鍵"},
+        {id: "layout", label: "排版"},
+        {id: "env-var", label: "環境變數"},
+        {id: "autostart", label: "自動啟動"},
+        {id: "rules", label: "規則"},
+    ];
+
+    in-out property <[Item]> SystemItem: [
+        {id: "network", label: "網路"},
+        {id: "bluetooth", label: "藍芽"},
+        {id: "datetime", label: "時間"},
+        {id: "device", label: "裝置"},
+        {id: "font", label: "字體"},
+        {id: "input-method", label: "輸入法"},
+        {id: "power", label: "電源"},
+        {id: "privacy", label: "隱私"},
+        {id: "printer", label: "印表機"},
+        {id: "storage", label: "儲存"},
+        {id: "user", label: "使用者"},
+        {id: "default-app", label: "預設應用程式"},
+        {id: "lang-region", label: "語言與地區"},
+        {id: "sys-info", label: "系統資訊"},
+    ];
+    
     width: root.sidebar-width;
     background: white;
 
@@ -39,16 +77,17 @@ export component SideBar inherits Rectangle {
                     font-size: 12px;
                     font-weight: 700;
                 }
-        
-                AppButton { text: "顯示器"; }
-                AppButton { text: "輸入與手勢"; }
-                AppButton { text: "外觀與特效"; }
-                AppButton { text: "動畫"; }
-                AppButton { text: "視窗配置與工作區"; }
-                AppButton { text: "快捷鍵"; }
-                AppButton { text: "視窗與圖層規則"; }
-                AppButton { text: "環境變數與自啟"; }
-        
+
+                Rectangle {
+                    VerticalLayout {
+                        spacing: 8px;
+                    
+                        for item in root.hyprlandItem : AppButton {
+                            text: item.label;
+                        }
+                    }
+                }
+                
                 Rectangle {
                     height: 1px;
                     background: #e0e0e0;
@@ -61,19 +100,16 @@ export component SideBar inherits Rectangle {
                     font-size: 12px;
                     font-weight: 700;
                 }
-        
-                AppButton { text: "網路"; }
-                AppButton { text: "藍牙"; }
-                AppButton { text: "音訊"; }
-                AppButton { text: "電源管理"; }
-                AppButton { text: "預設程式與關聯"; }
-                AppButton { text: "輸入法"; }
-                AppButton { text: "字體"; }
-                AppButton { text: "使用者與地區"; }
-                AppButton { text: "印表機與周邊"; }
-                AppButton { text: "系統服務與自啟"; }
-                AppButton { text: "掛載裝置"; }
-                AppButton { text: "系統資訊"; }
+                //system
+                Rectangle {
+                    VerticalLayout {
+                        spacing: 8px;  
+                    
+                        for item in root.SystemItem : AppButton {
+                            text: item.label;
+                        }
+                    }
+                }
             }
         }
 
