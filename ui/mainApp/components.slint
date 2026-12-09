@@ -1,6 +1,7 @@
+import { Theme } from "theme.slint";
 export component Title {
     in property <string> title;
-
+    in property <color> text-color: Theme.text-primary;
     Text {
         text: root.title;
         font-family: "Noto Sans CJK TC, Noto Sans, sans-serif";
@@ -12,8 +13,9 @@ export component Title {
 export component AppButton inherits Rectangle {
     in property <length> btn-height: 36px;
     in property <length> btn-width: 100px;
-    in property <color> bg-color: #3b82f6;
-    in property <color> text-color: white;
+    in property <color> bg-color: Theme.bg-elevated;
+    in property <color> text-color: Theme.text-primary;
+    in property <color> hover-color: Theme.bg-active;
     in property <string> text: "Button";
 
     callback clicked();
@@ -23,8 +25,8 @@ export component AppButton inherits Rectangle {
     preferred-height: root.btn-height;
     preferred-width: root.btn-width;
     border-radius: 6px;
-    background: touch.pressed ? root.bg-color.darker(20%) :
-                touch.has-hover ? root.bg-color.brighter(10%) :
+    background: touch.pressed ? root.hover-color.darker(15%) :
+                touch.has-hover ? root.hover-color :
                 root.bg-color;
 
     touch := TouchArea {

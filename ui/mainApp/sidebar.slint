@@ -1,5 +1,6 @@
 import { AppButton } from "components.slint";
 import { LineEdit, ScrollView } from "std-widgets.slint";
+import { Theme } from "theme.slint";
 
 export struct Item {
     id: string,
@@ -42,7 +43,7 @@ export component SideBar inherits Rectangle {
     ];
     
     width: root.sidebar-width;
-    background: white;
+    background: Theme.bg-surface;
 
     VerticalLayout {
         padding: 10px;
@@ -51,7 +52,7 @@ export component SideBar inherits Rectangle {
         // 搜尋
         Rectangle {
             height: 36px;
-            background: blue;
+            background: Theme.bg-elevated;
             border-radius: 4px;
         
             LineEdit {
@@ -64,6 +65,7 @@ export component SideBar inherits Rectangle {
         ScrollView {
             vertical-stretch: 1;
             content-height: content-layout.min-height;
+            vertical-scrollbar-policy: always-off;
 
             content-layout := VerticalLayout {
                 width: parent.width;
@@ -73,7 +75,7 @@ export component SideBar inherits Rectangle {
                 // Hyprland 設定
                 Text {
                     text: "Hyprland";
-                    color: #666666;
+                    color: Theme.text-secondary;
                     font-size: 12px;
                     font-weight: 700;
                 }
@@ -84,19 +86,26 @@ export component SideBar inherits Rectangle {
                     
                         for item in root.hyprlandItem : AppButton {
                             text: item.label;
+
+                            bg-color: root.current-page == item.id ? Theme.bg-active : transparent;
+                            text-color: root.current-page == item.id ? Theme.accent : Theme.text-secondary;
+                            clicked => {
+                                root.current-page = item.id;
+                                root.page-selected(item.id);
+                            }
                         }
                     }
                 }
                 
                 Rectangle {
                     height: 1px;
-                    background: #e0e0e0;
+                    background: Theme.border;
                 }
         
                 // Linux 設定
                 Text {
                     text: "系統";
-                    color: #666666;
+                    color: Theme.text-secondary;
                     font-size: 12px;
                     font-weight: 700;
                 }
@@ -107,6 +116,13 @@ export component SideBar inherits Rectangle {
                     
                         for item in root.SystemItem : AppButton {
                             text: item.label;
+
+                            bg-color: root.current-page == item.id ? Theme.bg-active : transparent;
+                            text-color: root.current-page == item.id ? Theme.accent : Theme.text-secondary;
+                            clicked => {
+                                root.current-page = item.id;
+                                root.page-selected(item.id);
+                            }
                         }
                     }
                 }
@@ -115,13 +131,15 @@ export component SideBar inherits Rectangle {
 
         Rectangle {
             height: 36px;
-            background: blue;
+            background: Theme.bg-elevated;
             border-radius: 4px;
+            border-color: Theme.border;
             
             HorizontalLayout {
                 alignment: center;
                 Image {
                     source: @image-url("../assets/setting.svg");
+                    colorize: Theme.text-primary;
                     width: parent.height;
                     height: parent.height;
                 }

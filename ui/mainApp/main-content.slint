@@ -1,4 +1,58 @@
+import { Monitor } from "ItemsContent/hyprland/monitor.slint";
+import { Animation } from "ItemsContent/hyprland/animation.slint";
+import { AutoStart } from "ItemsContent/hyprland/autostart.slint";
+import { Bind } from "ItemsContent/hyprland/bind.slint";
+import { EnvVar } from "ItemsContent/hyprland/env-var.slint";
+import { Layout } from "ItemsContent/hyprland/layout.slint";
+import { Rules } from "ItemsContent/hyprland/rules.slint";
+import { Workspace } from "ItemsContent/hyprland/workspace.slint";
+import { Appearance } from "ItemsContent/hyprland/appearance.slint";
+
+import { Audio } from "ItemsContent/system/audio.slint";
+import { Bluetooth } from "ItemsContent/system/bluetooth.slint";
+import { Datetime } from "ItemsContent/system/datetime.slint";
+import { DefaultApp } from "ItemsContent/system/default-app.slint";
+import { Device } from "ItemsContent/system/device.slint";
+import { Font } from "ItemsContent/system/font.slint";
+import { InputMethod } from "ItemsContent/system/input-method.slint";
+import { LangRegion } from "ItemsContent/system/lang-region.slint";
+import { Network } from "ItemsContent/system/network.slint";
+import { Power } from "ItemsContent/system/power.slint";
+import { Printer } from "ItemsContent/system/printer.slint";
+import { Privacy } from "ItemsContent/system/privacy.slint";
+import { Storage } from "ItemsContent/system/storage.slint";
+import { SysInfo } from "ItemsContent/system/sys-info.slint";
+import { User } from "ItemsContent/system/user.slint";
+
+import { Theme } from "theme.slint";
+
 export component MainContent inherits Rectangle {
-    background: yellow;
-    Text {text: "MainContent";}
+    background: Theme.bg-base;
+    in property <string> active-page: "monitor";
+
+    if active-page == "monitor": Monitor{}
+    if active-page == "animation": Animation{}
+    if active-page == "autostart": AutoStart{}
+    if active-page == "bind": Bind{}
+    if active-page == "env-var": EnvVar{}
+    if active-page == "layout": Layout{}
+    if active-page == "rules": Rules{}
+    if active-page == "workspace": Workspace{}
+    if active-page == "appearance": Appearance{}
+
+    if active-page == "audio": Audio{}
+    if active-page == "bluetooth": Bluetooth{}
+    if active-page == "datetime": Datetime{}
+    if active-page == "default-app": DefaultApp{}
+    if active-page == "device": Device{}
+    if active-page == "font": Font{}
+    if active-page == "input-method": InputMethod{}
+    if active-page == "lang-region": LangRegion{}
+    if active-page == "network": Network{}
+    if active-page == "power": Power{}
+    if active-page == "printer": Printer{}
+    if active-page == "privacy": Privacy{}
+    if active-page == "storage": Storage{}
+    if active-page == "sys-info": SysInfo{}
+    if active-page == "user": User{}
 }

@@ -1,5 +1,6 @@
 import { SideBar } from "sidebar.slint";
 import { MainContent } from "main-content.slint";
+import { Theme } from "theme.slint";
 
 export component AppWindow inherits Window {
     title: "HyprCenter - 系統設定";
@@ -7,20 +8,27 @@ export component AppWindow inherits Window {
     min-height: 480px;
     preferred-width: 800px;
     preferred-height: 520px;
-    background: #17131e;
+    background: Theme.bg-base;
 
+    in-out property <string> current-page: "monitor";
+    callback page-changed(string);
+
+    
     HorizontalLayout {
         width: 100%;
         height: 100%;
     
         sidebar := SideBar {
-            sidebar-width: 180px;
             horizontal-stretch: 0;
+            current-page <=> root.current-page;
+            page-selected(id) => {
+                root.page-changed(id)
+            }
         }
 
         Rectangle {
             width: 5px;
-            background: splitter-touch.has-hover || splitter-touch.pressed ? #3b82f6 : #e0e0e0;
+            background: splitter-touch.has-hover || splitter-touch.pressed ? Theme.accent : Theme.border;
 
             splitter-touch := TouchArea {
                 mouse-cursor: ew-resize;
@@ -39,6 +47,7 @@ export component AppWindow inherits Window {
 
         MainContent {
             horizontal-stretch: 1;
+            active-page: root.current-page;
         }
     }
 }
