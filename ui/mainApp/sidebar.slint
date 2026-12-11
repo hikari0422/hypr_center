@@ -88,7 +88,7 @@ export component SideBar inherits Rectangle {
                             text: item.label;
 
                             bg-color: root.current-page == item.id ? Theme.bg-active : transparent;
-                            text-color: root.current-page == item.id ? Theme.accent : Theme.text-secondary;
+                            text-color: root.current-page == item.id ? Theme.text-primary : Theme.text-secondary;
                             clicked => {
                                 root.current-page = item.id;
                                 root.page-selected(item.id);
@@ -118,7 +118,7 @@ export component SideBar inherits Rectangle {
                             text: item.label;
 
                             bg-color: root.current-page == item.id ? Theme.bg-active : transparent;
-                            text-color: root.current-page == item.id ? Theme.accent : Theme.text-secondary;
+                            text-color: root.current-page == item.id ? Theme.text-primary : Theme.text-secondary;
                             clicked => {
                                 root.current-page = item.id;
                                 root.page-selected(item.id);
